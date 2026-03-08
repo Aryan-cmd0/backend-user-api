@@ -19,7 +19,28 @@ function getUserByName(req, res) {
     res.json(user)
 }
 
+//Add/Create user
+function addUser(req, res) {
+    const newUser = req.body
+    users.push(newUser)
+    res.send("User added successfully")
+}
+
+//Delete user
+function deleteuser(req, res) {
+    const name = req.params.name
+    const index = users.findIndex(u => u.name === name)
+    if (index === -1) {
+        return res.send("User not found")
+    }
+    users.splice(index, 1)
+    res.send("User deleted successfully")
+}
+
+// export all functions
 module.exports = {
     getUsers,
-    getUserByName
+    getUserByName,
+    addUser,
+    deleteuser
 }
